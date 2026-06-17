@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FocusLock — Blocked</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --accent: #f0c040;
+      --accent2: #e05a5a;
+      --text: #e8e8f0;
+      --muted: #5a5a7a;
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(224, 90, 90, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 90, 90, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .lock-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      display: block;
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-3deg); }
+      40% { transform: translateX(8px) rotate(3deg); }
+      60% { transform: translateX(-5px) rotate(-2deg); }
+      80% { transform: translateX(5px) rotate(2deg); }
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(224, 90, 90, 0.1);
+      border: 1px solid rgba(224, 90, 90, 0.3);
+      color: var(--accent2);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      padding: 4px 12px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--accent2); }
+
+    .subtitle {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .blocked-url {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 30px;
+      word-break: break-all;
+      text-align: left;
+    }
+
+    .blocked-url span {
+      display: block;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent2);
+      margin-bottom: 4px;
+    }
+
+    /* Timer section */
+    .timer-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .timer-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .timer-count {
+      font-family: var(--mono);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .timer-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 1s linear;
+    }
+
+    /* Motivational message */
+    .motivation {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .go-back-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .go-back-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="lock-icon">🔒</span>
+    <div class="tag">FocusLock — Access Blocked</div>
+    <h1>Not on<br><span>your list.</span></h1>
+    <p class="subtitle">
+      You tried to visit a site outside your focus session.<br/>
+      Stay on track — the internet will still be there later.
+    </p>
+
+    <div class="blocked-url" id="blockedUrlBox" style="display:none">
+      <span>Blocked URL</span>
+      <span id="blockedUrlText"></span>
+    </div>
+
+    <div class="timer-section">
+      <div class="timer-label">Session ends in</div>
+      <div class="timer-count" id="timerCount">--:--</div>
+      <div class="timer-sub">keep going</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 100%"></div>
+      </div>
+    </div>
+
+    <p class="motivation" id="motivationText">"The successful warrior is the average person, with laser-like focus."</p>
+
+    <a class="go-back-btn" onclick="history.back()">← Go Back</a>
+  </div>
+
+  <script>
+    const quotes = [
+      '"The successful warrior is the average person, with laser-like focus."',
+      '"Focus is the art of knowing what to ignore."',
+      '"Where focus goes, energy flows."',
+      '"Deep work is the superpower of the 21st century."',
+      '"You don\'t need more time. You need more focus."',
+      '"Concentrate all your thoughts upon the work at hand."',
+    ];
+
+    // Show blocked URL
+    const params = new URLSearchParams(window.location.search);
+    const blockedUrl = params.get('url');
+    const remaining = params.get('remaining');
+
+    if (blockedUrl) {
+      document.getElementById('blockedUrlBox').style.display = 'block';
+      try {
+        const url = new URL(decodeURIComponent(blockedUrl));
+        document.getElementById('blockedUrlText').textContent = url.hostname;
+      } catch {
+        document.getElementById('blockedUrlText').textContent = decodeURIComponent(blockedUrl);
+      }
+    }
+
+    // Random quote
+    document.getElementById('motivationText').textContent =
+      quotes[Math.floor(Math.random() * quotes.length)];
+
+    // Live countdown timer
+    function updateTimer() {
+      chrome.runtime.sendMessage({ action: 'getStatus' }, (res) => {
+        if (!res || !res.sessionActive) {
+          document.getElementById('timerCount').textContent = '00:00';
+          document.getElementById('progressFill').style.width = '0%';
+          return;
+        }
+        const ms = res.remainingMs;
+        const mins = Math.floor(ms / 60000);
+        const secs = Math.floor((ms % 60000) / 1000);
+        document.getElementById('timerCount').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      });
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
